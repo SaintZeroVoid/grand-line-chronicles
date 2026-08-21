@@ -1,0 +1,1349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grand Line Chronicles v1.1</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050814;--card:#0c1225;--border:#1e2a4a;--gold:#e8c547;--gold2:#c4a03a;--teal:#2dd4bf;--text:#e2e8f0;--muted:#94a3b8;--purple:rgba(124,58,237,.18);--danger:#f87171}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+.app{display:flex;min-height:100vh}
+.sidebar{width:232px;background:linear-gradient(180deg,#0a0f1f,var(--bg));border-right:1px solid var(--border);padding:14px 8px;position:fixed;height:100vh;display:flex;flex-direction:column;overflow-y:auto;z-index:40}
+.logo{font-family:Cinzel,serif;font-size:1.02rem;font-weight:700;color:var(--gold);padding:0 8px}
+.sub{font-size:.6rem;color:var(--muted);padding:1px 8px 8px;text-transform:uppercase;letter-spacing:.05em}
+.abox{background:rgba(232,197,71,.08);border:1px solid rgba(232,197,71,.25);border-radius:8px;padding:7px 9px;margin:0 4px 10px;font-size:.76rem}
+.abox .n{color:var(--gold);font-weight:600}.abox .m{color:var(--muted);font-size:.68rem;margin-top:1px}
+.nav{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:7px;color:var(--muted);font-size:.82rem;font-weight:500;cursor:pointer;border:none;background:none;width:100%;text-align:left;font-family:inherit;margin-bottom:1px}
+.nav:hover{background:rgba(30,42,74,.5);color:var(--text)}.nav.on{background:var(--purple);color:var(--gold)}
+.nav svg{width:14px;height:14px;flex-shrink:0;opacity:.85}
+.foot{margin-top:auto;padding:8px 6px 4px;border-top:1px solid var(--border);font-size:.68rem;color:var(--muted)}
+.main{flex:1;margin-left:232px;min-height:100vh}
+.view{display:none}.view.on{display:block}
+.hero{height:320px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:radial-gradient(ellipse 80% 50% at 50% 0%,rgba(45,212,191,.1),transparent 60%),linear-gradient(180deg,#0a1025,var(--bg))}
+.hero .t{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.hero h1{font-family:Cinzel,serif;font-size:clamp(1.9rem,4.2vw,2.8rem);color:var(--gold);line-height:1.1;margin-bottom:8px}
+.hero p{max-width:480px;color:var(--muted);font-size:.88rem;line-height:1.4;margin-bottom:16px;padding:0 12px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.btn{padding:8px 16px;border-radius:8px;font-size:.84rem;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:.2s}
+.btn-g{background:linear-gradient(135deg,var(--gold),var(--gold2));color:#0a0f1f}
+.btn-g:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(232,197,71,.25)}
+.btn-o{background:transparent;color:var(--text);border:1px solid var(--border)}
+.btn-o:hover{border-color:var(--teal)}
+.btn-d{background:transparent;color:var(--danger);border:1px solid #7f1d1d;padding:5px 10px;font-size:.76rem}
+.btn-s{padding:5px 11px;font-size:.76rem}
+.sec{max-width:1020px;margin:0 auto;padding:24px 18px 36px}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.fc{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px}
+.fc h3{font-size:.88rem;margin-bottom:3px}.fc p{font-size:.76rem;color:var(--muted);line-height:1.35}
+.ph{padding:16px 22px 0;max-width:1020px}
+.ph h1{font-family:Cinzel,serif;font-size:1.35rem;margin-bottom:2px}
+.ph p{color:var(--muted);font-size:.82rem;margin-bottom:10px}
+.cp{margin:0 22px 32px;max-width:940px}
+.panel{background:var(--card);border:1px solid var(--border);border-radius:11px;padding:14px 16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+.fg{display:flex;flex-direction:column;gap:3px}.fg.full{grid-column:1/-1}
+.lbl{font-size:.62rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.inp,textarea,select{background:#080e1c;border:1px solid var(--border);border-radius:7px;padding:7px 10px;color:var(--text);font-size:.84rem;font-family:inherit;outline:none;width:100%}
+.inp:focus,textarea:focus,select:focus{border-color:var(--teal)}
+textarea{min-height:65px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:5px}
+.chip{padding:4px 9px;border-radius:6px;font-size:.72rem;background:#080e1c;border:1px solid var(--border);color:var(--muted);cursor:pointer}
+.chip.on{background:rgba(232,197,71,.14);border-color:var(--gold);color:var(--gold)}
+.fa{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap}
+.dots{display:flex;gap:5px;margin-bottom:8px}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--border)}.dot.on{background:var(--gold)}.dot.done{background:var(--teal)}
+.empty{background:var(--card);border:1px dashed var(--border);border-radius:11px;padding:28px 18px;text-align:center;color:var(--muted)}
+.empty h3{color:var(--text);margin-bottom:4px;font-size:.92rem}
+.empty p{font-size:.82rem;margin-bottom:10px;max-width:300px;margin-left:auto;margin-right:auto}
+.clist{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:13px}
+.card h3{font-family:Cinzel,serif;font-size:.9rem;color:var(--gold);margin-bottom:2px}
+.card .meta{font-size:.74rem;color:var(--muted);line-height:1.35;margin-bottom:5px}
+.tag{font-size:.64rem;padding:2px 6px;border-radius:4px;background:rgba(45,212,191,.12);color:var(--teal);display:inline-block;margin:1px}
+.srow{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.sl{width:88px;font-size:.78rem;color:var(--muted);flex-shrink:0}
+.sbar{flex:1;height:8px;background:#080e1c;border-radius:4px;overflow:hidden;border:1px solid var(--border)}
+.sfill{height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .3s}
+.sv{width:40px;text-align:right;font-size:.78rem;font-weight:600;color:var(--gold)}
+.ch{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:11px 13px;margin-bottom:8px}
+.ch h4{color:var(--gold);font-size:.88rem}.ch .d{font-size:.68rem;color:var(--muted);margin:2px 0 4px}.ch .p{font-size:.8rem;color:var(--muted);line-height:1.4;white-space:pre-wrap}
+.tl{display:flex;gap:9px;padding:7px 0;border-bottom:1px solid var(--border)}
+.tld{width:7px;height:7px;border-radius:50%;background:var(--gold);margin-top:4px;flex-shrink:0}
+.tlt{font-size:.66rem;color:var(--muted)}.tlx{font-size:.82rem;margin-top:1px}
+.toast{position:fixed;bottom:16px;right:16px;background:#0c1225;border:1px solid var(--gold);color:var(--gold);padding:9px 14px;border-radius:8px;font-weight:600;font-size:.82rem;z-index:99}
+.tb{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.search{background:#080e1c;border:1px solid var(--border);border-radius:7px;padding:6px 10px;color:var(--text);font-size:.82rem;width:170px}
+.poster{background:#1a1208;border:3px solid var(--gold);padding:16px;text-align:center;font-family:Cinzel,serif;max-width:280px;margin:8px auto}
+.poster .w{color:var(--gold);font-size:1.2rem;letter-spacing:.1em}
+.poster .nm{font-size:1.05rem;color:#f5e6c8;margin:6px 0}
+.poster .b{color:var(--gold);font-size:.95rem;margin-top:5px}
+.imap{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:9px}
+.isle{background:var(--card);border:1px solid var(--border);border-radius:9px;padding:11px;text-align:center;cursor:pointer;transition:.2s}
+.isle:hover{border-color:var(--teal)}.isle.locked{opacity:.4;cursor:default}
+.isle .ic{font-size:1.5rem;margin-bottom:3px}.isle .nm{font-size:.8rem;font-weight:600}.isle .st{font-size:.68rem;color:var(--muted);margin-top:2px}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--border);display:inline-flex;align-items:center;justify-content:center;font-size:1.2rem;margin-right:8px;vertical-align:middle}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:none;align-items:center;justify-content:center;z-index:80;padding:16px}
+.modal.on{display:flex}
+.modal .box{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px;max-width:420px;width:100%;max-height:80vh;overflow-y:auto}
+.card{transition:border-color .2s,transform .15s}
+.card:hover{transform:translateY(-1px)}
+.toast{animation:fadeIn .25s ease}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+::-webkit-scrollbar{width:8px;height:8px}
+::-webkit-scrollbar-track{background:#0a0f1f}
+::-webkit-scrollbar-thumb{background:#1e2a4a;border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:#2a3a5a}
+.btn:active{transform:scale(.97)}
+.isle{transition:border-color .2s,transform .15s,opacity .2s}
+.isle:not(.locked):hover{transform:translateY(-2px);box-shadow:0 4px 12px rgba(45,212,191,.15)}
+select.inp{cursor:pointer}
+.modal .box{box-shadow:0 16px 48px rgba(0,0,0,.5)}
+.panel h3{letter-spacing:.02em}
+#haki-forms{background:rgba(232,197,71,.04);border-radius:8px;padding:10px 12px!important;border:1px solid rgba(232,197,71,.12)!important}
+.nav.on svg{opacity:1}
+.empty{transition:border-color .2s}
+.chip{transition:all .15s}
+.sfill{transition:width .4s ease}
+.mobile-nav{display:none}
+@media(max-width:800px){
+  .sidebar{width:52px;padding:8px 3px}.logo,.sub,.nav span,.foot,.abox{display:none}.nav{justify-content:center;padding:8px}
+  .main{margin-left:52px}.ph,.cp{margin-left:6px;margin-right:6px}
+  .mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#0a0f1f;border-top:1px solid var(--border);padding:5px;z-index:50;justify-content:space-around}
+  .mobile-nav button{background:none;border:none;color:var(--muted);font-size:.62rem;padding:3px;cursor:pointer}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="logo">GRAND LINE</div>
+  <div class="sub">Rookie → Pirate King</div>
+  <div id="abox" class="abox" style="display:none"><div class="n" id="aname">—</div><div class="m" id="ameta">—</div></div>
+  <button class="nav on" data-v="home" onclick="go('home')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-4 0a1 1 0 01-1-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 01-1 1h-2z"/></svg><span>Home</span></button>
+  <button class="nav" data-v="chronicles" onclick="go('chronicles')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg><span>Chronicles</span></button>
+  <button class="nav" data-v="chapters" onclick="go('chapters')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg><span>Chapters</span></button>
+  <button class="nav" data-v="map" onclick="go('map')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg><span>Map</span></button>
+  <button class="nav" data-v="quests" onclick="go('quests')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg><span>Quests</span></button>
+  <button class="nav" data-v="shop" onclick="go('shop')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg><span>Shop</span></button>
+  <button class="nav" data-v="events" onclick="go('events')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span>Events</span></button>
+  <button class="nav" data-v="duel" onclick="go('duel')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Duel</span></button>
+  <button class="nav" data-v="crew" onclick="go('crew')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg><span>Crew</span></button>
+  <button class="nav" data-v="fruits" onclick="go('fruits')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Fruits</span></button>
+  <button class="nav" data-v="inventory" onclick="go('inventory')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg><span>Inventory</span></button>
+  <button class="nav" data-v="journey" onclick="go('journey')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg><span>Journey</span></button>
+  <button class="nav" data-v="timeline" onclick="go('timeline')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg><span>Timeline</span></button>
+  <button class="nav" data-v="tools" onclick="go('tools')"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg><span>Tools</span></button>
+  <div class="foot">v1.1 · Fixed<br><span id="lastsaved"></span></div>
+</aside>
+
+<main class="main">
+<div id="v-home" class="view on">
+  <section class="hero">
+    <div class="t">The Age of Pirates · Auto Chapters · Living World</div>
+    <h1>GRAND LINE<br>CHRONICLES</h1>
+    <p>Write or auto-generate chapters, master Haki & Devil Fruits, spend berries, earn achievements, and sail toward Laugh Tale. Progress saves in your browser.</p>
+    <div class="btns"><button class="btn btn-g" onclick="startCreate()">Create Chronicle</button><button class="btn btn-o" onclick="go('chronicles')">My Chronicles</button><button class="btn btn-o" onclick="dailySail()">Daily Sail</button></div>
+  </section>
+  <div class="sec"><div class="g3">
+    <div class="fc"><h3>Auto Chapter</h3><p>Generate the next chapter with one click.</p></div>
+    <div class="fc"><h3>Map & Islands</h3><p>Click islands for actions and descriptions.</p></div>
+    <div class="fc"><h3>Shop</h3><p>Spend berries on items and upgrades.</p></div>
+    <div class="fc"><h3>Quests & Events</h3><p>Missions and 50+ dynamic sea events.</p></div>
+    <div class="fc"><h3>Duel & Crew</h3><p>Combat system and crew with portraits.</p></div>
+    <div class="fc"><h3>Tools</h3><p>Poster, News Coo, Epithet, Export.</p></div>
+  </div></div>
+</div>
+
+<div id="v-chronicles" class="view">
+  <div class="ph"><h1>My Chronicles</h1><p>Search, set active, export single or all.</p></div>
+  <div class="cp">
+    <div class="tb"><button class="btn btn-g" onclick="startCreate()">+ New</button><input class="search" id="csearch" placeholder="Search..." oninput="renderC()"><button class="btn btn-o btn-s" onclick="exportData()">Export All</button><label class="btn btn-o btn-s" style="cursor:pointer">Import<input type="file" accept=".json" hidden onchange="importData(event)"></label></div>
+    <div id="clist" class="clist"></div>
+    <div id="cempty" class="empty" style="display:none"><h3>No chronicles yet</h3><p>Your pirate legend starts with a single chronicle.</p><button class="btn btn-g" onclick="startCreate()">Create Chronicle</button></div>
+  </div>
+</div>
+
+<div id="v-create" class="view">
+  <div class="ph"><h1>Create Chronicle</h1><p id="cdesc">Step 1 of 3</p><div class="dots"><div class="dot on" id="d1"></div><div class="dot" id="d2"></div><div class="dot" id="d3"></div></div></div>
+  <div id="s1" class="cp"><div class="panel">
+    <div class="row"><div class="fg"><label class="lbl">Title</label><input class="inp" id="f-title" value="Winds of the New Era"></div><div class="fg"><label class="lbl">Location</label><input class="inp" id="f-loc" value="Foosha Village, East Blue"></div></div>
+    <div class="row"><div class="fg"><label class="lbl">Year</label><input class="inp" id="f-year" value="1522"></div><div class="fg"><label class="lbl">Tags</label><input class="inp" id="f-tags" placeholder="adventure"></div></div>
+    <div class="fg full" style="margin-bottom:8px"><label class="lbl">Genres</label><div class="chips" id="genres"><span class="chip on" onclick="tog(this)">Adventure</span><span class="chip on" onclick="tog(this)">Action</span><span class="chip on" onclick="tog(this)">Pirate</span><span class="chip" onclick="tog(this)">Comedy</span></div></div>
+    <div class="fa"><button class="btn btn-o" onclick="go('chronicles')">Cancel</button><button class="btn btn-g" onclick="step(2)">Next →</button></div>
+  </div></div>
+  <div id="s2" class="cp" style="display:none"><div class="panel">
+    <div class="row"><div class="fg"><label class="lbl">Name</label><input class="inp" id="f-name" value="Kairos D. Vane"></div><div class="fg"><label class="lbl">Nickname</label><input class="inp" id="f-nick" placeholder="or generate later"></div></div>
+    <div class="row"><div class="fg"><label class="lbl">Age</label><input class="inp" id="f-age" value="17"></div><div class="fg"><label class="lbl">Avatar</label><select id="f-av"><option>🧑</option><option>👨</option><option>👩</option><option>🧒</option><option>🧔</option><option>👱</option><option>🦸</option><option>🧙</option></select></div></div>
+    <div class="fg full" style="margin-bottom:8px"><label class="lbl">Dream</label><textarea id="f-dream">To become the Pirate King.</textarea></div>
+    <div class="fg full" style="margin-bottom:8px"><label class="lbl">Power</label><div class="chips" data-s><span class="chip on" onclick="one(this)">Pure</span><span class="chip" onclick="one(this)">Paramecia</span><span class="chip" onclick="one(this)">Zoan</span><span class="chip" onclick="one(this)">Logia</span><span class="chip" onclick="one(this)">Mythical Zoan</span></div></div>
+    <div class="fg full"><label class="lbl">Haki</label><div class="chips" data-s><span class="chip on" onclick="one(this)">None</span><span class="chip" onclick="one(this)">Observation</span><span class="chip" onclick="one(this)">Armament</span><span class="chip" onclick="one(this)">Both</span><span class="chip" onclick="one(this)">Conqueror’s</span></div></div>
+    <div class="fa"><button class="btn btn-o" onclick="step(1)">← Back</button><button class="btn btn-g" onclick="step(3)">Next →</button></div>
+  </div></div>
+  <div id="s3" class="cp" style="display:none"><div class="panel">
+    <div class="row"><div class="fg"><label class="lbl">Crew Name</label><input class="inp" id="f-crew"></div><div class="fg"><label class="lbl">Ship Name</label><input class="inp" id="f-ship" value="The Tempest"></div></div>
+    <div class="fg full" style="margin-bottom:8px"><label class="lbl">Rank</label><div class="chips" data-s><span class="chip on" onclick="one(this)">0</span><span class="chip" onclick="one(this)">5</span><span class="chip" onclick="one(this)">15</span><span class="chip" onclick="one(this)">25</span></div></div>
+    <div class="fg full"><label class="lbl">Bounty</label><div class="chips" data-s><span class="chip on" onclick="one(this)">0</span><span class="chip" onclick="one(this)">1000000</span><span class="chip" onclick="one(this)">10000000</span></div></div>
+    <div class="fa"><button class="btn btn-o" onclick="step(2)">← Back</button><button class="btn btn-g" onclick="launch()">⚓ Launch</button></div>
+  </div></div>
+</div>
+
+<div id="v-chapters" class="view">
+  <div class="ph"><h1>Chapters</h1><p>Write or auto-generate. Ctrl+S to save. Create branches from any chapter.</p></div>
+  <div class="cp">
+    <div id="ch-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="ch-box" style="display:none">
+      <div class="panel" style="margin-bottom:10px">
+        <div class="fg full" style="margin-bottom:7px"><label class="lbl">Title</label><input class="inp" id="ch-t" placeholder="Chapter title"></div>
+        <div class="fg full"><label class="lbl">Content</label><textarea id="ch-c" style="min-height:110px" placeholder="Write or click Auto Generate..."></textarea></div>
+        <div class="fa" style="justify-content:flex-end;gap:8px">
+          <select id="ch-len" class="inp" style="width:auto;padding:6px 10px"><option value="short">Short</option><option value="medium" selected>Medium</option><option value="long">Long</option></select>
+          <button class="btn btn-o" onclick="autoChapter()">✨ Auto Generate</button>
+          <button class="btn btn-g" onclick="saveCh()">Save Chapter</button>
+        </div>
+      </div>
+      <div id="ch-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-map" class="view">
+  <div class="ph"><h1>World Map</h1><p>Click an unlocked island for details and actions.</p></div>
+  <div class="cp">
+    <div id="map-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="map-box" style="display:none"><div class="imap" id="imap"></div></div>
+  </div>
+</div>
+
+<div id="v-quests" class="view">
+  <div class="ph"><h1>Quest Board</h1><p>Generate and complete missions.</p></div>
+  <div class="cp">
+    <div id="qu-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="qu-box" style="display:none">
+      <div class="tb"><button class="btn btn-g btn-s" onclick="genQuest()">+ New Quest</button></div>
+      <div id="qu-list" class="clist"></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-shop" class="view">
+  <div class="ph"><h1>Shop</h1><p>Spend berries (cash). Bounty is only your fame.</p></div>
+  <div class="cp">
+    <div id="sh-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="sh-box" style="display:none">
+      <div class="panel" style="margin-bottom:10px">Berries (spendable): <strong id="shop-berry" style="color:var(--gold)">0</strong> <span style="color:var(--muted);font-size:.78rem">· Bounty is fame, not cash</span></div>
+      <div id="shop-list" class="clist"></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-events" class="view">
+  <div class="ph"><h1>Random Events</h1><p>Dynamic events that can change stats and items.</p></div>
+  <div class="cp">
+    <div id="ev-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="ev-box" style="display:none">
+      <div class="panel" style="text-align:center;margin-bottom:10px">
+        <button class="btn btn-g" style="padding:11px 22px" onclick="rollEvent()">⚡ Trigger Event</button>
+        <div id="ev-res" style="margin-top:12px;font-size:.95rem;color:var(--gold);min-height:32px;line-height:1.4"></div>
+      </div>
+      <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px;font-size:.9rem">Recent</h3><div id="ev-log"></div></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-duel" class="view">
+  <div class="ph"><h1>Duel</h1><p>Fight using rank + Haki + dice. Save enemies for later.</p></div>
+  <div class="cp">
+    <div id="du-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="du-box" style="display:none">
+      <div class="panel">
+        <div class="row">
+          <div class="fg"><label class="lbl">Enemy</label><input class="inp" id="du-en" value="Marine Captain"></div>
+          <div class="fg"><label class="lbl">Power</label><input class="inp" id="du-ep" type="number" value="30"></div>
+        </div>
+        <div class="fa" style="justify-content:center;gap:8px">
+          <button class="btn btn-o" onclick="saveEnemy()">Save Enemy</button>
+          <button class="btn btn-g" onclick="doDuel()">⚔ Fight</button>
+        </div>
+        <div id="du-res" style="margin-top:12px;text-align:center;font-size:1rem;min-height:36px"></div>
+        <div id="enemy-lib" style="margin-top:12px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="v-crew" class="view">
+  <div class="ph"><h1>Crew</h1><p>Recruit with emoji portraits and train loyalty.</p></div>
+  <div class="cp">
+    <div id="cr-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="cr-box" style="display:none">
+      <div class="panel" style="margin-bottom:10px">
+        <div class="row">
+          <div class="fg"><label class="lbl">Name</label><input class="inp" id="cr-n"></div>
+          <div class="fg"><label class="lbl">Role</label><select id="cr-r"><option>Navigator</option><option>Cook</option><option>Doctor</option><option>Sniper</option><option>Shipwright</option><option>Fighter</option><option>Other</option></select></div>
+        </div>
+        <div class="row">
+          <div class="fg"><label class="lbl">Avatar</label><select id="cr-av"><option>🧑</option><option>👩</option><option>🧔</option><option>👱</option><option>🧒</option><option>🦸</option><option>🐱</option><option>🦴</option></select></div>
+          <div class="fg"><label class="lbl">Note</label><input class="inp" id="cr-note" placeholder="friend, rival..."></div>
+        </div>
+        <div class="fa" style="justify-content:flex-end"><button class="btn btn-g" onclick="addCrew()">Add</button></div>
+      </div>
+      <div id="cr-list" class="clist"></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-fruits" class="view">
+  <div class="ph"><h1>Devil Fruits</h1><p>Roll or create custom.</p></div>
+  <div class="cp">
+    <div id="fr-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="fr-box" style="display:none">
+      <div class="panel" style="margin-bottom:10px">
+        <div class="row"><div class="fg"><label class="lbl">Hint</label><input class="inp" id="fr-h"></div><div class="fg"><label class="lbl">Type</label><select id="fr-t"><option>Any</option><option>Paramecia</option><option>Zoan</option><option>Logia</option><option>Mythical Zoan</option></select></div></div>
+        <div class="fa" style="justify-content:flex-end;gap:8px"><button class="btn btn-o" onclick="customFruit()">Custom</button><button class="btn btn-g" onclick="rollFruit()">🎲 Roll</button></div>
+      </div>
+      <div id="fr-list" class="clist"></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-inventory" class="view">
+  <div class="ph"><h1>Inventory</h1><p>Items from quests, events and shop.</p></div>
+  <div class="cp">
+    <div id="inv-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="inv-box" style="display:none"><div id="inv-list" class="clist"></div></div>
+  </div>
+</div>
+
+<div id="v-journey" class="view">
+  <div class="ph"><h1>Journey</h1><p>Rank, bounty, advanced Haki forms & ship upgrades.</p></div>
+  <div class="cp">
+    <div id="jo-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="jo-box" style="display:none">
+      <div class="panel" style="margin-bottom:10px">
+        <div id="jr" style="font-family:Cinzel,serif;color:var(--gold);font-size:1.1rem;margin-bottom:10px">0</div>
+        <div class="srow"><div class="sl">Rank</div><div class="sbar"><div class="sfill" id="jrb"></div></div><div class="sv" id="jrv">0</div></div>
+        <div class="srow"><div class="sl">Bounty</div><div class="sbar"><div class="sfill" id="jbb"></div></div><div class="sv" id="jbv">0</div></div>
+        <div class="srow"><div class="sl">Observation</div><div class="sbar"><div class="sfill" id="job"></div></div><div class="sv" id="jov">0</div></div>
+        <div class="srow"><div class="sl">Armament</div><div class="sbar"><div class="sfill" id="jab"></div></div><div class="sv" id="jav">0</div></div>
+        <div class="srow"><div class="sl">Conqueror’s</div><div class="sbar"><div class="sfill" id="jcb"></div></div><div class="sv" id="jcv">0</div></div>
+        <div class="tb" style="margin-top:10px">
+          <button class="btn btn-o btn-s" onclick="train('rank')">Rank +5</button>
+          <button class="btn btn-o btn-s" onclick="train('bounty')">Bounty</button>
+          <button class="btn btn-o btn-s" onclick="train('obs')">Observation</button>
+          <button class="btn btn-o btn-s" onclick="train('arm')">Armament</button>
+          <button class="btn btn-o btn-s" onclick="train('con')">Conqueror’s</button>
+        </div>
+      </div>
+      <div class="panel">
+        <h3 style="color:var(--gold);margin-bottom:8px;font-size:.9rem">Ship: <span id="ship-name">—</span></h3>
+        <div class="srow"><div class="sl">Durability</div><div class="sbar"><div class="sfill" id="ship-dur"></div></div><div class="sv" id="ship-dv">80</div></div>
+        <div class="tb"><button class="btn btn-o btn-s" onclick="upgradeShip()">Repair / Upgrade (฿500k)</button></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="v-timeline" class="view">
+  <div class="ph"><h1>Timeline</h1><p>Filter by type.</p></div>
+  <div class="cp">
+    <div id="ti-need" class="empty"><h3>No active chronicle</h3><p>Set one as Active first.</p><button class="btn btn-g" onclick="go('chronicles')">Chronicles</button></div>
+    <div id="ti-box" style="display:none">
+      <div class="tb">
+        <button class="btn btn-o btn-s" onclick="filterTi('all')">All</button>
+        <button class="btn btn-o btn-s" onclick="filterTi('chapter')">Chapters</button>
+        <button class="btn btn-o btn-s" onclick="filterTi('event')">Events</button>
+        <button class="btn btn-o btn-s" onclick="filterTi('quest')">Quests</button>
+        <button class="btn btn-o btn-s" onclick="filterTi('duel')">Duels</button>
+      </div>
+      <div class="panel" id="ti-list"></div>
+    </div>
+  </div>
+</div>
+
+<div id="v-tools" class="view">
+  <div class="ph"><h1>Tools</h1><p>Dice, poster, epithet, News Coo, shortcuts.</p></div>
+  <div class="cp"><div class="g3">
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">Dice</h3>
+      <div class="tb"><button class="btn btn-o btn-s" onclick="dice(6)">d6</button><button class="btn btn-o btn-s" onclick="dice(20)">d20</button><button class="btn btn-o btn-s" onclick="dice(100)">d100</button></div>
+      <div id="dice-out" style="font-size:1.6rem;font-weight:700;color:var(--gold);text-align:center">—</div>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">Wanted Poster</h3>
+      <button class="btn btn-g btn-s" onclick="showPoster()">Generate</button><div id="poster-box"></div>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">Epithet Generator</h3>
+      <button class="btn btn-g btn-s" onclick="genEpithet()">Generate Nickname</button>
+      <div id="epi-out" style="margin-top:8px;color:var(--gold);font-weight:600"></div>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">News Coo</h3>
+      <button class="btn btn-g btn-s" onclick="newsCoo()">Read Paper</button>
+      <div id="news-box" style="margin-top:8px;font-size:.8rem;color:var(--muted);line-height:1.4"></div>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">Shortcuts</h3>
+      <p style="font-size:.8rem;color:var(--muted);line-height:1.5">Ctrl+S — Save chapter<br>Daily Sail — Home button</p>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">Data & Undo</h3>
+      <div class="tb">
+        <button class="btn btn-o btn-s" onclick="exportData()">Export All</button>
+        <button class="btn btn-o btn-s" onclick="exportActive()">Export Active</button>
+        <button class="btn btn-o btn-s" onclick="undoLast()">Undo Last</button>
+      </div>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">Achievements</h3>
+      <div id="ach-box" style="font-size:.8rem;color:var(--muted);line-height:1.45">Open with active chronicle</div>
+      <button class="btn btn-o btn-s" style="margin-top:6px" onclick="showAchievements()">Refresh</button>
+    </div>
+    <div class="panel"><h3 style="color:var(--gold);margin-bottom:6px">Cover Card</h3>
+      <button class="btn btn-g btn-s" onclick="showCover()">Generate Cover</button>
+      <div id="cover-box" style="margin-top:8px"></div>
+    </div>
+  </div></div>
+</div>
+</main>
+
+<div class="mobile-nav">
+  <button onclick="go('home')">Home</button>
+  <button onclick="go('chronicles')">Stories</button>
+  <button onclick="go('chapters')">Write</button>
+  <button onclick="go('map')">Map</button>
+  <button onclick="go('journey')">Journey</button>
+</div>
+</div>
+
+<!-- Island Modal -->
+<div class="modal" id="isle-modal" onclick="if(event.target===this)this.classList.remove('on')">
+  <div class="box">
+    <h2 id="im-title" style="font-family:Cinzel,serif;color:var(--gold);margin-bottom:6px"></h2>
+    <p id="im-desc" style="font-size:.88rem;color:var(--muted);line-height:1.45;margin-bottom:12px"></p>
+    <div class="tb" id="im-actions"></div>
+    <button class="btn btn-o btn-s" style="margin-top:8px" onclick="document.getElementById('isle-modal').classList.remove('on')">Close</button>
+  </div>
+</div>
+
+<script>
+const SK='glc_v11',AK='glc_act_v11';
+let stepN=1, tiFilter='all';
+const ISLANDS=[
+  {id:'foosha',name:'Foosha Village',icon:'🏡',sea:'East Blue',req:0,desc:'Quiet village where legends begin. Friendly people and calm seas.'},
+  {id:'shells',name:'Shells Town',icon:'⚓',sea:'East Blue',req:0,desc:'Marine base town. Strict law and good supplies.'},
+  {id:'orange',name:'Orange Town',icon:'🍊',sea:'East Blue',req:5,desc:'Once terrorized by Buggy. Now recovering.'},
+  {id:'syrup',name:'Syrup Village',icon:'🏡',sea:'East Blue',req:8,desc:'Peaceful village with a dark secret in the past.'},
+  {id:'baratie',name:'Baratie',icon:'🍽️',sea:'East Blue',req:12,desc:'Floating restaurant. Best food on the sea.'},
+  {id:'arlong',name:'Arlong Park',icon:'🐟',sea:'East Blue',req:15,desc:'Former Fish-Man stronghold. Now free.'},
+  {id:'loguetown',name:'Loguetown',icon:'🏙️',sea:'East Blue',req:20,desc:'Town of the beginning and the end. Gol D. Roger was executed here.'},
+  {id:'reverse',name:'Reverse Mountain',icon:'⛰️',sea:'Entrance',req:25,desc:'Entrance to the Grand Line. Currents are deadly.'},
+  {id:'whiskey',name:'Whiskey Peak',icon:'🥃',sea:'Paradise',req:28,desc:'Town of bounty hunters. Trust no one.'},
+  {id:'little',name:'Little Garden',icon:'🦕',sea:'Paradise',req:30,desc:'Prehistoric island. Giants and dinosaurs.'},
+  {id:'drum',name:'Drum Island',icon:'❄️',sea:'Paradise',req:35,desc:'Kingdom of doctors and snow.'},
+  {id:'alabasta',name:'Alabasta',icon:'🏜️',sea:'Paradise',req:40,desc:'Desert kingdom. Civil war scars remain.'},
+  {id:'jaya',name:'Jaya',icon:'🦜',sea:'Paradise',req:45,desc:'Mock Town and the path to the sky.'},
+  {id:'skypeia',name:'Skypiea',icon:'☁️',sea:'Paradise',req:50,desc:'Island in the sky. City of gold.'},
+  {id:'water7',name:'Water 7',icon:'🏗️',sea:'Paradise',req:55,desc:'City of shipwrights and canals.'},
+  {id:'enies',name:'Enies Lobby',icon:'⚖️',sea:'Paradise',req:60,desc:'Judicial island. Never returns.'},
+  {id:'sabaody',name:'Sabaody',icon:'🫧',sea:'Paradise',req:65,desc:'Archipelago of bubbles and slave auctions.'},
+  {id:'amazon',name:'Amazon Lily',icon:'🌺',sea:'Calm Belt',req:70,desc:'Island of women. Kuja warriors.'},
+  {id:'impelldown',name:'Impel Down',icon:'🔒',sea:'Calm Belt',req:75,desc:'Underwater prison. Six levels of hell.'},
+  {id:'marineford',name:'Marineford',icon:'⚔️',sea:'Grand Line',req:80,desc:'Marine headquarters. Site of the great war.'},
+  {id:'fishman',name:'Fish-Man Island',icon:'🐠',sea:'New World',req:85,desc:'Underwater kingdom on the Red Line.'},
+  {id:'punk',name:'Punk Hazard',icon:'🔥',sea:'New World',req:88,desc:'Burning and frozen island. Forbidden experiments.'},
+  {id:'dressrosa',name:'Dressrosa',icon:'🌹',sea:'New World',req:90,desc:'Kingdom of toys and gladiators.'},
+  {id:'zou',name:'Zou',icon:'🐘',sea:'New World',req:92,desc:'Moving elephant island. Mink tribe.'},
+  {id:'wano',name:'Wano Country',icon:'🏯',sea:'New World',req:95,desc:'Closed country of samurai. Land of the gods.'},
+  {id:'laugh',name:'Laugh Tale',icon:'☠️',sea:'New World',req:100,desc:'The final island. Joy Boy’s treasure awaits.'}
+];
+const EVENTS=[
+  {t:"A Marine battleship appears!",eff:c=>{c.stats.bounty+=200000;c.berries=(c.berries||0)+100000}},
+  {t:"Thick fog. Strange voices echo.",eff:null},
+  {t:"Log Pose spins — new island near.",eff:c=>{unlockRandom(c)}},
+  {t:"A runaway begs to join the crew.",eff:null},
+  {t:"Storm hits. Ship takes damage.",eff:c=>{c.ship.durability=Math.max(10,c.ship.durability-15)}},
+  {t:"Rival pirates demand a duel.",eff:null},
+  {t:"You find a treasure chest!",eff:c=>{c.stats.bounty+=800000;c.berries=(c.berries||0)+500000;c.inventory.push({id:Date.now()+'',name:'Gold Coins',qty:1})}},
+  {t:"News Coo brings updated posters.",eff:c=>{c.stats.bounty+=150000;c.berries=(c.berries||0)+80000}},
+  {t:"A Sea King attacks!",eff:c=>{c.ship.durability=Math.max(5,c.ship.durability-20)}},
+  {t:"You discover healing herbs.",eff:c=>{c.inventory.push({id:Date.now()+'',name:'Healing Herbs',qty:2})}},
+  {t:"A cloaked figure sells information.",eff:null},
+  {t:"Kitchen fire! Morale drops.",eff:null},
+  {t:"Abandoned ship full of supplies.",eff:c=>{c.inventory.push({id:Date.now()+'',name:'Ship Supplies',qty:1});c.ship.durability=Math.min(100,c.ship.durability+10)}},
+  {t:"Crew member falls ill.",eff:null},
+  {t:"Poneglyph fragment found!",eff:c=>{c.inventory.push({id:Date.now()+'',name:'Poneglyph Rubbing',qty:1})}},
+  {t:"Yonko ship sighted far away.",eff:null},
+  {t:"Villagers ask for help.",eff:c=>{c.stats.rank=Math.min(100,c.stats.rank+1)}},
+  {t:"Double agent revealed!",eff:null},
+  {t:"Calm Belt. Sea Kings circle.",eff:null},
+  {t:"Ancient map discovered.",eff:c=>{c.inventory.push({id:Date.now()+'',name:'Ancient Map',qty:1})}},
+  {t:"Bounty hunters board at night!",eff:c=>{c.stats.bounty+=300000;c.berries=(c.berries||0)+150000}},
+  {t:"Hot spring island found.",eff:c=>{c.ship.durability=Math.min(100,c.ship.durability+5)}},
+  {t:"Strange fruit washes on deck.",eff:null},
+  {t:"Celestial Dragon nearby — danger!",eff:null},
+  {t:"You overhear Revolutionary plans.",eff:null},
+  {t:"Giant wave nearly capsizes ship.",eff:c=>{c.ship.durability=Math.max(10,c.ship.durability-10)}},
+  {t:"Festival on the next island.",eff:null},
+  {t:"Underground auction invitation.",eff:null},
+  {t:"Observation Haki senses power.",eff:c=>{c.stats.obs=Math.min(100,c.stats.obs+3)}},
+  {t:"Log from the past mentions Joy Boy.",eff:null},
+  {t:"Rival captain wants alliance.",eff:null},
+  {t:"Hidden cave full of gold!",eff:c=>{c.stats.bounty+=1500000;c.berries=(c.berries||0)+700000}},
+  {t:"Whirlpool appears ahead!",eff:c=>{c.ship.durability=Math.max(5,c.ship.durability-8)}},
+  {t:"Child stows away on the ship.",eff:null},
+  {t:"Stars look different tonight.",eff:null},
+  {t:"You find a rare Devil Fruit textbook.",eff:c=>{c.inventory.push({id:Date.now()+'',name:'Devil Fruit Encyclopedia',qty:1})}},
+  {t:"Marine deserter offers to join.",eff:null},
+  {t:"Your cook invents a power meal.",eff:c=>{c.stats.rank=Math.min(100,c.stats.rank+1)}},
+  {t:"A talking bird delivers a letter.",eff:null},
+  {t:"You are invited to a Warlord banquet.",eff:null}
+];
+const QUESTS=[
+  {title:"Defeat the local bully",reward:"Rank +3, ฿500k",fn:c=>{c.stats.rank=Math.min(100,c.stats.rank+3);c.stats.bounty+=500000;c.berries=(c.berries||0)+250000}},
+  {title:"Deliver a secret letter",reward:"Rank +2, Sealed Letter",fn:c=>{c.stats.rank=Math.min(100,c.stats.rank+2);c.inventory.push({id:Date.now()+'',name:'Sealed Letter',qty:1})}},
+  {title:"Gather medical herbs",reward:"Healing Herbs x3",fn:c=>{c.inventory.push({id:Date.now()+'',name:'Healing Herbs',qty:3})}},
+  {title:"Escort a merchant",reward:"Rank +4, ฿1M",fn:c=>{c.stats.rank=Math.min(100,c.stats.rank+4);c.stats.bounty+=1000000;c.berries=(c.berries||0)+400000}},
+  {title:"Explore ancient ruins",reward:"Rank +5, Poneglyph clue",fn:c=>{c.stats.rank=Math.min(100,c.stats.rank+5);c.inventory.push({id:Date.now()+'',name:'Poneglyph Rubbing',qty:1})}},
+  {title:"Win a fighting tournament",reward:"Rank +6, ฿2M",fn:c=>{c.stats.rank=Math.min(100,c.stats.rank+6);c.stats.bounty+=2000000;c.berries=(c.berries||0)+800000}},
+  {title:"Rescue villagers",reward:"Rank +4, crew loyalty",fn:c=>{c.stats.rank=Math.min(100,c.stats.rank+4);(c.crew||[]).forEach(m=>m.loyalty=Math.min(100,m.loyalty+8))}},
+  {title:"Hunt a Sea King",reward:"฿3M, Sea King Meat",fn:c=>{c.stats.bounty+=3000000;c.berries=(c.berries||0)+1200000;c.inventory.push({id:Date.now()+'',name:'Sea King Meat',qty:1})}}
+];
+const SHOP=[
+  {name:"Healing Herbs",price:200000,desc:"Restore crew health"},
+  {name:"Ship Planks",price:400000,desc:"Repair durability +15"},
+  {name:"Log Pose",price:800000,desc:"Navigation tool"},
+  {name:"Seastone Fragment",price:1500000,desc:"Rare material"},
+  {name:"Wanted Poster Set",price:100000,desc:"Collectible"},
+  {name:"Power Meal Recipe",price:600000,desc:"Temporary boost"},
+  {name:"Haki Training Manual",price:2000000,desc:"Observation +5"},
+  {name:"Eternal Pose",price:3000000,desc:"Points to one island"}
+];
+const EPITHETS=["Stormborn","Red-Hair","Black Leg","Pirate Hunter","Straw Hat","Fire Fist","Desert King","Soul King","Iron Mace","Demon Child","Surgeon of Death","God Usopp","Sky Sovereign","Sea Child","Dawn Treader","Wave Rider","Thunder Fist","Silent Blade","Golden Lion","Whitebeard Jr"];
+
+function getC(){try{
+  let raw=localStorage.getItem(SK);
+  if(!raw){
+    for(const k of ['glc_v7','glc_v6','glc_v5','glc_v8','glc_v9','glc_v10']){
+      raw=localStorage.getItem(k); if(raw){localStorage.setItem(SK,raw);break;}
+    }
+  }
+  return JSON.parse(raw)||[];
+}catch{return[]}}
+function saveC(l){localStorage.setItem(SK,JSON.stringify(l));const el=document.getElementById('lastsaved');if(el)el.textContent='Saved '+new Date().toLocaleTimeString()}
+function getA(){let v=localStorage.getItem(AK);if(!v){for(const k of ['glc_act_v7','glc_act_v6','glc_act_v5']){v=localStorage.getItem(k);if(v){localStorage.setItem(AK,v);break;}}}return v}
+function setA(id){localStorage.setItem(AK,id||'');upBox()}
+function active(){const id=getA();if(!id)return null;const c=getC().find(c=>c.id===id)||null;if(!c)return null;
+  if(c.berries==null)c.berries=Math.max(c.stats?.bounty||0,500000);
+  if(!c.reputation)c.reputation={};
+  if(!c.achievements)c.achievements=[];
+  if(!c.shipModules)c.shipModules=[];
+  return c;
+}
+function upd(id,fn){const l=getC();const i=l.findIndex(c=>c.id===id);if(i<0)return;const prev=JSON.parse(JSON.stringify(l[i]));l[i]=fn(l[i]);l[i].lastPlayed=new Date().toISOString();l[i].undo=prev;checkAchievements(l[i]);saveC(l);upBox()}
+function unlockRandom(c){const locked=ISLANDS.filter(i=>!(c.unlocked||[]).includes(i.id)&&c.stats.rank>=i.req-8);if(locked.length){const isle=locked[Math.floor(Math.random()*locked.length)];c.unlocked=c.unlocked||[];c.unlocked.push(isle.id);toast('Discovered '+isle.name)}}
+
+function go(v){
+  document.querySelectorAll('.view').forEach(x=>x.classList.remove('on'));
+  document.getElementById('v-'+v).classList.add('on');
+  document.querySelectorAll('.nav').forEach(x=>x.classList.remove('on'));
+  const n=document.querySelector(`[data-v="${v}"]`);if(n)n.classList.add('on');
+  if(v==='chronicles')renderC();
+  if(v==='chapters')renderCh();
+  if(v==='map')renderMap();
+  if(v==='quests')renderQu();
+  if(v==='shop')renderShop();
+  if(v==='events')renderEv();
+  if(v==='duel'){const c=active();document.getElementById('du-need').style.display=c?'none':'block';document.getElementById('du-box').style.display=c?'block':'none';if(c)renderEnemies()}
+  if(v==='crew')renderCr();
+  if(v==='fruits')renderFr();
+  if(v==='inventory')renderInv();
+  if(v==='journey')renderJo();
+  if(v==='timeline')renderTi();
+  if(v!=='create'){stepN=1;upStep()}
+}
+function upBox(){
+  const c=active(),b=document.getElementById('abox');
+  if(!c){b.style.display='none';return}
+  b.style.display='block';
+  document.getElementById('aname').textContent=(c.avatar||'🧑')+' '+c.name+(c.nick?` “${c.nick}”`:'');
+  document.getElementById('ameta').textContent=`Rank ${c.stats.rank} · ฿${fmt(c.stats.bounty)} · 💰${fmt(c.berries??0)}`;
+}
+function toast(m,ms){const o=document.querySelector('.toast');if(o)o.remove();const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),ms||2600)}
+function esc(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function fmt(n){if(n>=1e9)return(n/1e9).toFixed(1)+'B';if(n>=1e6)return(n/1e6).toFixed(1)+'M';if(n>=1e3)return(n/1e3).toFixed(0)+'K';return''+n}
+function tog(e){e.classList.toggle('on')}
+function one(e){e.parentElement.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));e.classList.add('on')}
+function sel(el){return[...el.querySelectorAll('.chip.on')].map(c=>c.textContent.trim())}
+function oneS(el){const x=el.querySelector('.chip.on');return x?x.textContent.trim():''}
+
+function startCreate(){go('create');stepN=1;upStep()}
+function step(n){stepN=n;upStep()}
+function upStep(){
+  document.getElementById('s1').style.display=stepN===1?'block':'none';
+  document.getElementById('s2').style.display=stepN===2?'block':'none';
+  document.getElementById('s3').style.display=stepN===3?'block':'none';
+  document.getElementById('d1').className='dot'+(stepN>1?' done':stepN===1?' on':'');
+  document.getElementById('d2').className='dot'+(stepN>2?' done':stepN===2?' on':'');
+  document.getElementById('d3').className='dot'+(stepN===3?' on':'');
+  document.getElementById('cdesc').textContent=['Step 1 — World','Step 2 — Captain','Step 3 — Launch'][stepN-1];
+}
+function launch(){
+  const ss=document.querySelectorAll('[data-s]');
+  const rank=parseInt(oneS(ss[2]))||0,bounty=parseInt(oneS(ss[3]))||0,haki=oneS(ss[1]);
+  const c={
+    id:Date.now()+'',title:document.getElementById('f-title').value.trim()||'Untitled',
+    loc:document.getElementById('f-loc').value.trim(),year:document.getElementById('f-year').value.trim(),
+    tags:(document.getElementById('f-tags').value||'').split(',').map(t=>t.trim()).filter(Boolean),
+    genres:sel(document.getElementById('genres')),name:document.getElementById('f-name').value.trim()||'Unknown',
+    nick:document.getElementById('f-nick').value.trim(),age:document.getElementById('f-age').value.trim(),
+    avatar:document.getElementById('f-av').value,dream:document.getElementById('f-dream').value.trim(),
+    power:oneS(ss[0]),crewName:document.getElementById('f-crew').value.trim(),
+    ship:{name:document.getElementById('f-ship').value.trim()||'The Tempest',durability:80},
+    created:new Date().toISOString(),lastPlayed:new Date().toISOString(),
+    chapters:[],crew:[],fruits:[],events:[],quests:[],inventory:[],enemies:[],
+    unlocked:['foosha','shells'],
+    timeline:[{id:Date.now()+'',text:'Chronicle began.',type:'system',at:new Date().toISOString()}],
+    stats:{rank,bounty,obs:0,arm:0,con:0},berries:Math.max(bounty,500000),reputation:{},achievements:[],undo:null,shipModules:[]
+  };
+  if(haki.includes('Observation')||haki==='Both')c.stats.obs=10;
+  if(haki.includes('Armament')||haki==='Both')c.stats.arm=10;
+  if(haki.includes('Conqueror'))c.stats.con=8;
+  const l=getC();l.unshift(c);saveC(l);setA(c.id);toast('⚓ Launched!');go('chronicles');
+}
+
+function renderC(){
+  const q=(document.getElementById('csearch').value||'').toLowerCase();
+  let list=getC();
+  if(q)list=list.filter(c=>c.title.toLowerCase().includes(q)||c.name.toLowerCase().includes(q)||(c.tags||[]).some(t=>t.toLowerCase().includes(q)));
+  const act=getA(),box=document.getElementById('clist'),emp=document.getElementById('cempty');
+  if(!list.length){box.innerHTML='';emp.style.display='block';return}
+  emp.style.display='none';
+  box.innerHTML=list.map(c=>{
+    const on=c.id===act;
+    const lp=c.lastPlayed?new Date(c.lastPlayed).toLocaleDateString():'';
+    return`<div class="card" style="${on?'border-color:var(--gold)':''}">
+      <h3>${c.avatar||'🧑'} ${esc(c.title)} ${on?'<span class="tag">ACTIVE</span>':''}</h3>
+      <div class="meta"><strong>${esc(c.name)}</strong>${c.nick?' · '+esc(c.nick):''}<br>Rank ${c.stats.rank} · ฿${fmt(c.stats.bounty)}${lp?'<br>Last: '+lp:''}</div>
+      <div class="tb" style="margin-top:5px">
+        ${!on?`<button class="btn btn-g btn-s" onclick="setA('${c.id}');renderC();toast('Active')">Set Active</button>`:''}
+        <button class="btn btn-o btn-s" onclick="go('chapters')">Chapters</button>
+        <button class="btn-d" onclick="if(confirm('Delete forever?')){saveC(getC().filter(x=>x.id!=='${c.id}'));if(getA()==='${c.id}')setA('');renderC();toast('Deleted')}">Del</button>
+      </div></div>`;
+  }).join('');
+}
+
+function autoChapter(){
+  const c=active();if(!c)return;
+  const rank=c.stats?.rank||0;
+  const name=c.name||'the captain';
+  const nick=c.nick?` “${c.nick}”`:'';
+  const ship=c.ship?.name||'the ship';
+  const dream=c.dream||'to reach Laugh Tale and claim the One Piece';
+  const year=c.year?`Year ${c.year}. `:'';
+  const crew=c.crew||[];
+  const crewLine=crew.length
+    ? `Alongside ${crew.slice(0,3).map(m=>m.name).join(', ')}${crew.length>3?' and the rest of the crew':''}, `
+    : '';
+  const fruit=c.fruits?.[0];
+  const powerLine=fruit
+    ? `The ${fruit.name}${fruit.awakened?' (Awakened)':''} answered — ${fruit.ability||'its power stirred'}.`
+    : (c.power&&c.power!=='Pure' ? `Traces of ${c.power} power stirred within.` : 'Relying on grit, skill and will alone.');
+
+  // Location pools by rank band
+  const earlyLocs=[
+    {t:'Dawn at the Harbor',p:'the wooden docks of a quiet East Blue town'},
+    {t:'Fog on the Coast',p:'a fog-choked stretch of coastline'},
+    {t:'The Open Blue',p:'the open sea under a wide, cloudless sky'},
+    {t:'Village of Whispers',p:'a small fishing village where rumors travel faster than wind'},
+    {t:'Marine Checkpoint',p:'the shadow of a Marine checkpoint'},
+    {t:'Tavern Lights',p:'a noisy port tavern thick with smoke and stories'}
+  ];
+  const midLocs=[
+    {t:'Grand Line Horizon',p:'the unpredictable waters of the Grand Line'},
+    {t:'Island of Stone',p:'a rocky island scarred by old battles'},
+    {t:'Skyline of Sails',p:'a crowded anchorage where pirate flags mixed with merchant colors'},
+    {t:'Jungle Veil',p:'a dense jungle that swallowed sound'},
+    {t:'Desert Wind',p:'a sun-blasted desert shore'},
+    {t:'Ruins Beneath the Moon',p:'moonlit ruins half-claimed by the sea'}
+  ];
+  const lateLocs=[
+    {t:'New World Storm',p:'the violent seas of the New World'},
+    {t:'Yonko Shadow',p:'waters that flew the flag of an Emperor'},
+    {t:'Red Line Approach',p:'the colossal shadow of the Red Line'},
+    {t:'Forbidden Shore',p:'an island marked on no honest chart'},
+    {t:'War-Torn Bay',p:'a bay still smoking from a recent war'},
+    {t:'The Final Stretch',p:'a stretch of sea that felt closer to Laugh Tale than any before'}
+  ];
+  const locs=rank>=70?lateLocs:rank>=25?midLocs:earlyLocs;
+  const loc=locs[Math.floor(Math.random()*locs.length)];
+
+  // Conflict / turn pools
+  const turns=[
+    `${name} crossed paths with a desperate traveler carrying a blood-stained map.`,
+    `A Marine patrol ship appeared on the horizon, forcing hard choices.`,
+    `The crew discovered a half-sunken vessel with more questions than treasure.`,
+    `An old rival stepped out of the crowd, smiling like the years had never passed.`,
+    `Night brought a storm that tested both ship and spirit.`,
+    `A local warlord demanded tribute — or blood.`,
+    `Strange markings on a cliff face matched a legend the crew had only heard in whispers.`,
+    `Betrayal came from an unexpected direction.`,
+    `A child with no name begged for passage, carrying a secret too heavy for small hands.`,
+    `The Log Pose spun wildly, as if the island itself rejected ordinary navigation.`,
+    `Food ran low. Tempers ran high. Leadership was tested.`,
+    `A bounty hunter crew mistook someone aboard for their target — or did not mistake at all.`,
+    `An ancient weapon fragment hummed when ${name} drew near.`,
+    `Allies arrived at the last possible moment.`,
+    `The sea itself seemed to turn against the ship for one long, breathless hour.`
+  ];
+  const turn=turns[Math.floor(Math.random()*turns.length)];
+
+  // Reflection / closing beats
+  const closings=[
+    `Under the stars, ${name}${nick} thought of the dream that still burned: ${dream}.`,
+    `No one spoke of turning back. The Grand Line does not reward hesitation.`,
+    `Scars were counted. Lessons were kept. The sail was set once more.`,
+    `Somewhere ahead, Laugh Tale waited — whether as myth or destination.`,
+    `The crew slept in shifts. Trust, once earned, became the strongest rope on board.`,
+    `${name} clenched a fist and felt the weight of every name on the wanted posters.`,
+    `Dawn found them already moving. The sea does not wait for the ready.`
+  ];
+  const close=closings[Math.floor(Math.random()*closings.length)];
+
+  // Optional middle beat for longer chapters
+  const middles=[
+    `Conversation on the deck turned to the past — and to the price already paid.`,
+    `A quiet argument revealed how differently each nakama measured freedom.`,
+    `The ship’s carpenter muttered about repairs while the cook rationed what little remained.`,
+    `Someone laughed. For a moment the weight of the world felt lighter.`,
+    `Maps were unrolled. Theories were argued. No path looked safe; every path looked possible.`,
+    powerLine
+  ];
+  const mid=middles[Math.floor(Math.random()*middles.length)];
+
+  const num=(c.chapters?.length||0)+1;
+  const title=`Chapter ${num} — ${loc.t}`;
+
+  const len=(document.getElementById('ch-len')||{}).value||'medium';
+  let body=`${year}The ${ship} cut through ${loc.p}.
+${crewLine}${name}${nick} stood at the bow, reading the wind the way others read faces.
+
+${turn}`;
+  if(len!=='short'){
+    body+=`\n\n${mid}`;
+  }
+  if(len==='long'){
+    const extra=[
+      'The crew debated the next heading long after the sun had set.',
+      'A quiet promise was made on the deck — no one left behind.',
+      'Far away, someone with a higher bounty was already hearing their name.',
+      'The sea gave no answers, only the next wave.'
+    ][Math.floor(Math.random()*4)];
+    body+=`\n\n${extra}`;
+  }
+  body+=`\n\n${close}\n\n— Rank ${rank} · Bounty ฿${fmt(c.stats?.bounty||0)} · Berries ฿${fmt(c.berries??0)} · ${c.loc||'Unknown seas'}`;
+
+  document.getElementById('ch-t').value=title;
+  document.getElementById('ch-c').value=body;
+  toast('Chapter generated ('+len+') — edit & save');
+}
+function saveCh(){
+  const c=active();if(!c)return;
+  const t=document.getElementById('ch-t').value.trim()||`Chapter ${(c.chapters?.length||0)+1}`;
+  const content=document.getElementById('ch-c').value.trim();
+  if(!content){toast('Write or generate first');return}
+  upd(c.id,x=>{
+    x.chapters.unshift({id:Date.now()+'',title:t,content,at:new Date().toISOString(),branch:false});
+    x.timeline.unshift({id:Date.now()+'t',text:`Chapter: “${t}”`,type:'chapter',at:new Date().toISOString()});
+    ISLANDS.forEach(isle=>{if(x.stats.rank>=isle.req&&!(x.unlocked||[]).includes(isle.id)){x.unlocked=x.unlocked||[];x.unlocked.push(isle.id)}});
+    return x;
+  });
+  document.getElementById('ch-t').value='';document.getElementById('ch-c').value='';
+  toast('Chapter saved');renderCh();
+}
+function branchCh(id){
+  const c=active();if(!c)return;
+  const ch=c.chapters.find(x=>x.id===id);if(!ch)return;
+  const title=ch.title+' (What If)';
+  const content=ch.content+'\n\n[Alternate Path] Things could have gone differently...';
+  upd(c.id,x=>{
+    x.chapters.unshift({id:Date.now()+'',title,content,at:new Date().toISOString(),branch:true});
+    x.timeline.unshift({id:Date.now()+'t',text:`Branch created: ${title}`,type:'chapter',at:new Date().toISOString()});
+    return x;
+  });
+  toast('Branch created');renderCh();
+}
+function renderCh(){
+  const c=active(),need=document.getElementById('ch-need'),box=document.getElementById('ch-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const list=document.getElementById('ch-list');
+  if(!c.chapters.length){list.innerHTML='<div class="empty" style="padding:18px"><h3>No chapters</h3><p>Write or auto-generate one.</p></div>';return}
+  list.innerHTML=c.chapters.map(ch=>`<div class="ch">
+    <h4>${esc(ch.title)} ${ch.branch?'<span class="tag">Branch</span>':''}</h4>
+    <div class="d">${new Date(ch.at).toLocaleString()}</div>
+    <div class="p">${esc(ch.content).slice(0,280)}${ch.content.length>280?'…':''}</div>
+    <div class="tb" style="margin-top:6px"><button class="btn btn-o btn-s" onclick="branchCh('${ch.id}')">Create Branch</button></div>
+  </div>`).join('');
+}
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='s'){e.preventDefault();if(document.getElementById('v-chapters').classList.contains('on'))saveCh()}});
+
+function renderMap(){
+  const c=active(),need=document.getElementById('map-need'),box=document.getElementById('map-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const unlocked=c.unlocked||['foosha'];
+  document.getElementById('imap').innerHTML=ISLANDS.map(isle=>{
+    const open=unlocked.includes(isle.id)||c.stats.rank>=isle.req;
+    return`<div class="isle ${open?'':'locked'}" onclick="${open?`openIsle('${isle.id}')`:''}">
+      <div class="ic">${isle.icon}</div><div class="nm">${isle.name}</div><div class="st">${open?isle.sea:'🔒 Rank '+isle.req}</div></div>`;
+  }).join('');
+}
+function openIsle(id){
+  const isle=ISLANDS.find(i=>i.id===id);if(!isle)return;
+  const c=active();
+  const rep=(c&&c.reputation&&c.reputation[id])||0;
+  const repLabel=rep>=5?'Allied':rep>=2?'Friendly':rep>0?'Known':'Unknown';
+  document.getElementById('im-title').textContent=isle.icon+' '+isle.name;
+  document.getElementById('im-desc').textContent=isle.desc+' ('+isle.sea+') · Reputation: '+repLabel+' ('+rep+')';
+  document.getElementById('im-actions').innerHTML=`
+    <button class="btn btn-g btn-s" onclick="isleAction('${id}','explore')">Explore</button>
+    <button class="btn btn-o btn-s" onclick="isleAction('${id}','rest')">Rest</button>
+    <button class="btn btn-o btn-s" onclick="isleAction('${id}','shop')">Local Shop</button>`;
+  document.getElementById('isle-modal').classList.add('on');
+}
+function isleAction(id,act){
+  const c=active();if(!c)return;
+  const isle=ISLANDS.find(i=>i.id===id);
+  if(act==='explore'){
+    upd(c.id,x=>{
+      x.stats.rank=Math.min(100,x.stats.rank+1);
+      x.reputation=x.reputation||{};
+      x.reputation[id]=(x.reputation[id]||0)+1;
+      if(Math.random()>.5){x.inventory.push({id:Date.now()+'',name:isle.name+' Relic',qty:1});toast('Found a relic!')}
+      // berries find
+      if(Math.random()>.6){const g=100000+Math.floor(Math.random()*400000);x.berries=(x.berries||0)+g;}
+      x.timeline.unshift({id:Date.now()+'',text:`Explored ${isle.name}`,type:'event',at:new Date().toISOString()});
+      return x;
+    });
+    toast('Explored '+isle.name);
+  }else if(act==='rest'){
+    upd(c.id,x=>{x.ship.durability=Math.min(100,x.ship.durability+8);x.timeline.unshift({id:Date.now()+'',text:`Rested at ${isle.name}`,type:'event',at:new Date().toISOString()});return x});
+    toast('Rested. Ship repaired a bit.');
+  }else if(act==='shop'){
+    document.getElementById('isle-modal').classList.remove('on');
+    go('shop');
+  }
+  document.getElementById('isle-modal').classList.remove('on');
+}
+
+function renderQu(){
+  const c=active(),need=document.getElementById('qu-need'),box=document.getElementById('qu-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const list=document.getElementById('qu-list');const qs=c.quests||[];
+  if(!qs.length){list.innerHTML='<div class="empty" style="padding:18px"><h3>No quests</h3><p>Generate one.</p></div>';return}
+  list.innerHTML=qs.map(q=>`<div class="card"><h3>${esc(q.title)}</h3><div class="meta">${esc(q.reward)}</div>
+    <div class="tb">${q.done?'<span class="tag">Done</span>':`<button class="btn btn-g btn-s" onclick="completeQuest('${q.id}')">Complete</button>`}</div></div>`).join('');
+}
+function genQuest(){
+  const c=active();if(!c)return;
+  const t=QUESTS[Math.floor(Math.random()*QUESTS.length)];
+  upd(c.id,x=>{x.quests=x.quests||[];x.quests.unshift({id:Date.now()+'',title:t.title,reward:t.reward,done:false,idx:QUESTS.indexOf(t)});return x});
+  toast('Quest posted');renderQu();
+}
+function completeQuest(id){
+  const c=active();if(!c)return;
+  upd(c.id,x=>{
+    const q=x.quests.find(y=>y.id===id);if(!q||q.done)return x;
+    q.done=true;const t=QUESTS[q.idx];if(t)t.fn(x);
+    x.timeline.unshift({id:Date.now()+'',text:`Quest done: ${q.title}`,type:'quest',at:new Date().toISOString()});
+    return x;
+  });
+  toast('Quest complete!');renderQu();
+}
+
+function renderShop(){
+  const c=active(),need=document.getElementById('sh-need'),box=document.getElementById('sh-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  document.getElementById('shop-berry').textContent=fmt(c.berries??c.stats.bounty);
+  document.getElementById('shop-list').innerHTML=SHOP.map((s,i)=>`<div class="card">
+    <h3>${esc(s.name)}</h3><div class="meta">${esc(s.desc)} · ฿${fmt(s.price)}</div>
+    <button class="btn btn-g btn-s" onclick="buyItem(${i})">Buy</button></div>`).join('');
+}
+function buyItem(i){
+  const c=active();if(!c)return;
+  const item=SHOP[i];
+  const bal=c.berries??c.stats.bounty;if(bal<item.price){toast('Not enough berries');return}
+  upd(c.id,x=>{
+    x.berries=(x.berries??x.stats.bounty)-item.price;
+    x.inventory.push({id:Date.now()+'',name:item.name,qty:1});
+    if(item.name==='Ship Planks')x.ship.durability=Math.min(100,x.ship.durability+15);
+    if(item.name==='Haki Training Manual')x.stats.obs=Math.min(100,x.stats.obs+5);
+    x.timeline.unshift({id:Date.now()+'',text:`Bought ${item.name}`,type:'event',at:new Date().toISOString()});
+    return x;
+  });
+  toast('Purchased '+item.name);renderShop();
+}
+
+function renderEv(){
+  const c=active(),need=document.getElementById('ev-need'),box=document.getElementById('ev-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const log=document.getElementById('ev-log');const evs=c.events||[];
+  log.innerHTML=evs.length?evs.slice(0,6).map(e=>`<div class="tl"><div class="tld"></div><div><div class="tlt">${new Date(e.at).toLocaleString()}</div><div class="tlx">${esc(e.text)}</div></div></div>`).join(''):'<p style="color:var(--muted)">No events.</p>';
+}
+function rollEvent(){
+  const c=active();if(!c)return;
+  const ev=EVENTS[Math.floor(Math.random()*EVENTS.length)];
+  document.getElementById('ev-res').textContent=ev.t;
+  upd(c.id,x=>{
+    x.events=x.events||[];x.events.unshift({id:Date.now()+'',text:ev.t,at:new Date().toISOString()});
+    x.timeline.unshift({id:Date.now()+'t',text:'Event: '+ev.t,type:'event',at:new Date().toISOString()});
+    if(ev.eff)ev.eff(x);
+    return x;
+  });
+  toast('Event!');renderEv();
+}
+
+
+function checkAchievements(c){
+  const a=c.achievements||[];
+  const add=(id,title)=>{if(!a.includes(id)){a.push(id);toast('🏅 '+title,3500);}};
+  if(c.stats.rank>=20)add('supernova','Supernova');
+  if(c.stats.rank>=40)add('warlord','Warlord-level threat');
+  if(c.stats.rank>=80)add('emperor','Emperor path');
+  if((c.fruits||[]).length)add('fruit','First Devil Fruit');
+  if((c.fruits||[]).some(f=>f.awakened))add('awaken','Fruit Awakened');
+  if((c.crew||[]).length>=3)add('crew3','Crew of 3+');
+  if((c.crew||[]).length>=7)add('crew7','Full nakama');
+  if((c.chapters||[]).length>=5)add('ch5','Five Chapters');
+  if((c.chapters||[]).length>=15)add('ch15','Seasoned storyteller');
+  if((c.unlocked||[]).length>=10)add('islands10','Ten Islands');
+  if((c.unlocked||[]).includes('laugh'))add('laugh','Laugh Tale');
+  if(c.stats.con>=60)add('coating',"Conqueror's Coating");
+  if(c.stats.con>=80)add('obskill','Observation Killing');
+  if(c.stats.obs>=80)add('futuresight','Future Sight');
+  if(c.stats.arm>=75)add('internal','Internal Destruction');
+  if((c.berries||0)>=5000000)add('rich','Five Million Berries');
+  c.achievements=a;
+}
+
+function hakiBonus(c){
+  const s=c.stats||{};
+  let bonus=0, notes=[];
+  // Observation
+  if(s.obs>=80){bonus+=12;notes.push('Future Sight')}
+  else if(s.obs>=50){bonus+=6;notes.push('Advanced Observation')}
+  else if(s.obs>=20){bonus+=2}
+  // Armament
+  if(s.arm>=75){bonus+=14;notes.push('Internal Destruction')}
+  else if(s.arm>=50){bonus+=8;notes.push('Emission (Ryuo)')}
+  else if(s.arm>=20){bonus+=3;notes.push('Hardening')}
+  // Conqueror's
+  if(s.con>=80){bonus+=18;notes.push('Observation Killing + Coating')}
+  else if(s.con>=60){bonus+=12;notes.push("Conqueror’s Coating")}
+  else if(s.con>=30){bonus+=5;notes.push('Will Domination')}
+  else if(s.con>0){bonus+=2}
+  return {bonus, notes};
+}
+function doDuel(){
+  const c=active();if(!c)return;
+  const en=document.getElementById('du-en').value||'Enemy';
+  const ep=parseInt(document.getElementById('du-ep').value)||30;
+  const fruitPower=(c.fruits||[]).reduce((s,f)=>s+(f.power||0),0);
+  const hk=hakiBonus(c);
+  const roll=Math.floor(Math.random()*20);
+  // Crew assist: loyalty + role
+  let crewBonus=0;
+  (c.crew||[]).forEach(m=>{
+    crewBonus+=Math.floor((m.loyalty||50)/25);
+    if(m.role==='Fighter'||m.role==='Sniper')crewBonus+=2;
+    if(m.role==='Doctor'&&Math.random()>0.7)crewBonus+=1;
+  });
+  crewBonus=Math.min(20,crewBonus);
+  const my=c.stats.rank + c.stats.obs + c.stats.arm + c.stats.con + fruitPower + hk.bonus + crewBonus + roll;
+  const their=ep + Math.floor(Math.random()*15);
+  // Observation Killing: if high Conqueror's, reduce enemy effective power slightly
+  let theirFinal=their;
+  if(c.stats.con>=80 && Math.random()>0.4){theirFinal=Math.floor(their*0.85); hk.notes.push('Obs. Killing applied')}
+  const win=my>=theirFinal;
+  const res=document.getElementById('du-res');
+  const detail=`Power ${my} vs ${theirFinal}` + (fruitPower?` · Fruit +${fruitPower}`:'') + (hk.bonus?` · Haki +${hk.bonus}`:'') + (crewBonus?` · Crew +${crewBonus}`:'') + ` · Roll ${roll}`;
+  const forms=hk.notes.length?`<br><small style="color:var(--teal)">${hk.notes.join(' · ')}</small>`:'';
+  if(win){
+    res.innerHTML=`<span style="color:var(--teal)">Victory vs ${esc(en)}!</span><br><small>${detail}</small>${forms}`;
+    upd(c.id,x=>{
+      x.stats.rank=Math.min(100,x.stats.rank+2);
+      const gain=Math.floor(ep*25000);
+      x.stats.bounty+=gain;
+      x.berries=(x.berries||0)+Math.floor(gain*0.4);
+      x.timeline.unshift({id:Date.now()+'',text:`Won duel vs ${en}`+(hk.notes.length?' ('+hk.notes[0]+')':''),type:'duel',at:new Date().toISOString()});
+      return x;
+    });
+    toast('Victory!');
+  }else{
+    res.innerHTML=`<span style="color:var(--danger)">Defeat vs ${esc(en)}</span><br><small>${detail}</small>${forms}`;
+    upd(c.id,x=>{x.timeline.unshift({id:Date.now()+'',text:`Lost duel vs ${en}`,type:'duel',at:new Date().toISOString()});return x});
+    toast('Defeat');
+  }
+}
+function saveEnemy(){
+  const c=active();if(!c)return;
+  const name=document.getElementById('du-en').value,power=parseInt(document.getElementById('du-ep').value)||30;
+  upd(c.id,x=>{x.enemies=x.enemies||[];x.enemies.push({id:Date.now()+'',name,power});return x});
+  toast('Enemy saved');renderEnemies();
+}
+function renderEnemies(){
+  const c=active();if(!c)return;
+  const box=document.getElementById('enemy-lib');
+  const ens=c.enemies||[];
+  if(!ens.length){box.innerHTML='';return}
+  box.innerHTML='<div style="font-size:.8rem;color:var(--muted);margin-bottom:6px">Saved Enemies</div>'+ens.map(e=>`<button class="btn btn-o btn-s" style="margin:2px" onclick="document.getElementById('du-en').value='${esc(e.name)}';document.getElementById('du-ep').value=${e.power}">${esc(e.name)} (${e.power})</button>`).join('');
+}
+
+function renderCr(){
+  const c=active(),need=document.getElementById('cr-need'),box=document.getElementById('cr-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const list=document.getElementById('cr-list');
+  if(!c.crew.length){list.innerHTML='<div class="empty" style="padding:18px"><h3>Empty crew</h3></div>';return}
+  list.innerHTML=c.crew.map(m=>`<div class="card">
+    <h3><span class="avatar">${m.avatar||'🧑'}</span>${esc(m.name)}</h3>
+    <div class="meta">${esc(m.role)} · Loyalty ${m.loyalty}%${m.note?'<br>'+esc(m.note):''}</div>
+    <div class="tb"><button class="btn btn-o btn-s" onclick="trainCrew('${m.id}')">Train</button>
+    <button class="btn-d" onclick="upd(active().id,x=>{x.crew=x.crew.filter(y=>y.id!=='${m.id}');return x});renderCr()">Remove</button></div></div>`).join('');
+}
+function addCrew(){
+  const c=active();if(!c)return;
+  const name=document.getElementById('cr-n').value.trim();if(!name){toast('Name needed');return}
+  upd(c.id,x=>{
+    x.crew.push({id:Date.now()+'',name,role:document.getElementById('cr-r').value,avatar:document.getElementById('cr-av').value,note:document.getElementById('cr-note').value.trim(),loyalty:70+Math.floor(Math.random()*20)});
+    x.timeline.unshift({id:Date.now()+'t',text:name+' joined the crew',type:'system',at:new Date().toISOString()});
+    return x;
+  });
+  document.getElementById('cr-n').value='';document.getElementById('cr-note').value='';
+  toast(name+' joined');renderCr();
+}
+function trainCrew(id){upd(active().id,x=>{const m=x.crew.find(y=>y.id===id);if(m)m.loyalty=Math.min(100,m.loyalty+7);return x});toast('Loyalty up');renderCr()}
+
+const FRUIT_DB={
+  Paramecia:[
+    {base:'Gomu Gomu',ability:'Body becomes rubber — stretch, bounce, and ignore blunt force.',power:12},
+    {base:'Bara Bara',ability:'Split the body into pieces and control each part freely.',power:10},
+    {base:'Bomu Bomu',ability:'Any part of the body can explode on command without harming the user.',power:11},
+    {base:'Hana Hana',ability:'Sprout extra body parts on any surface, including other people.',power:10},
+    {base:'Yomi Yomi',ability:'Return from death once; the soul can leave and re-enter the body.',power:9},
+    {base:'Kage Kage',ability:'Steal and control shadows; shadows can become solid soldiers.',power:13},
+    {base:'Doru Doru',ability:'Produce and harden candle wax into weapons and shields.',power:8},
+    {base:'Supa Supa',ability:'Body becomes living steel blades — cut through almost anything.',power:11},
+    {base:'Buki Buki',ability:'Transform body parts into any weapon.',power:10},
+    {base:'Mochi Mochi',ability:'Special Paramecia: body becomes mochi — stretch, trap, and strike.',power:14}
+  ],
+  Zoan:[
+    {base:'Hito Hito',ability:'Human-form Zoan. Grants human intelligence and form to animals.',power:7},
+    {base:'Inu Inu',ability:'Wolf form — enhanced speed, smell, and fang attacks.',power:9},
+    {base:'Neko Neko',ability:'Leopard form — agility, claws, and predatory instinct.',power:10},
+    {base:'Tori Tori',ability:'Falcon form — flight, sharp vision, and diving strikes.',power:9},
+    {base:'Ushi Ushi',ability:'Bison form — raw strength and charging power.',power:10},
+    {base:'Hebi Hebi',ability:'Snake form — flexibility, venom, and constriction.',power:9},
+    {base:'Zou Zou',ability:'Elephant form — massive strength and thick hide.',power:11}
+  ],
+  Logia:[
+    {base:'Mera Mera',ability:'Become and control fire. Intangible to physical attacks.',power:15},
+    {base:'Suna Suna',ability:'Become and control sand. Drain moisture on contact.',power:14},
+    {base:'Goro Goro',ability:'Become and control lightning. Extreme speed and voltage.',power:17},
+    {base:'Hie Hie',ability:'Become and control ice. Freeze the sea itself.',power:16},
+    {base:'Yami Yami',ability:'Become darkness. Nullify other Devil Fruits on touch.',power:18},
+    {base:'Pika Pika',ability:'Become and control light. Move at light speed.',power:17},
+    {base:'Magu Magu',ability:'Become and control magma. Superior to fire.',power:16},
+    {base:'Moku Moku',ability:'Become and control smoke. Intangible and choking.',power:12}
+  ],
+  'Mythical Zoan':[
+    {base:'Hito Hito Model: Nika',ability:'Mythical Human — Sun God. Rubber body plus liberated, reality-bending freedom.',power:20},
+    {base:'Tori Tori Model: Phoenix',ability:'Mythical Phoenix — blue flames that heal instead of burn. Flight and regeneration.',power:18},
+    {base:'Uo Uo Model: Seiryu',ability:'Mythical Azure Dragon — weather control, flight, and elemental breath.',power:19},
+    {base:'Inu Inu Model: Okuchi no Makami',ability:'Mythical Wolf deity — ice powers and divine resilience.',power:17},
+    {base:'Hito Hito Model: Daibutsu',ability:'Mythical Buddha form — giant golden body and shockwave attacks.',power:16}
+  ]
+};
+function fruitQuality(){
+  const r=Math.random();
+  if(r>0.94)return 'Legendary';
+  if(r>0.75)return 'Rare';
+  if(r>0.4)return 'Uncommon';
+  return 'Common';
+}
+function qualityBoost(q){
+  return {Legendary:6,Rare:3,Uncommon:1,Common:0,Custom:2}[q]||0;
+}
+function rollFruit(){
+  const c=active();if(!c)return;
+  let type=document.getElementById('fr-t').value;
+  if(type==='Any')type=['Paramecia','Paramecia','Paramecia','Zoan','Logia','Mythical Zoan'][Math.floor(Math.random()*6)];
+  const pool=FRUIT_DB[type]||FRUIT_DB.Paramecia;
+  const pick=pool[Math.floor(Math.random()*pool.length)];
+  const hint=document.getElementById('fr-h').value.trim();
+  let name,ability,basePower;
+  if(hint){
+    name=hint.replace(/\s+no\s+Mi/i,'').trim()+' no Mi';
+    ability=`Custom manifestation influenced by “${hint}”. The true limits are still unknown.`;
+    basePower=8+Math.floor(Math.random()*6);
+  }else{
+    name=pick.base+' no Mi';
+    ability=pick.ability;
+    basePower=pick.power;
+  }
+  const quality=fruitQuality();
+  const power=basePower+qualityBoost(quality);
+  const awakened=false;
+  upd(c.id,x=>{
+    x.fruits.unshift({id:Date.now()+'',name,type,quality,ability,power,awakened,at:new Date().toISOString()});
+    x.timeline.unshift({id:Date.now()+'t',text:`Devil Fruit obtained: ${name} (${quality})`,type:'system',at:new Date().toISOString()});
+    return x;
+  });
+  document.getElementById('fr-h').value='';
+  toast(name+' · Power '+power);renderFr();
+}
+function customFruit(){
+  const c=active();if(!c)return;
+  const name=(prompt('Fruit name (e.g. Mera Mera no Mi)')||'').trim();if(!name)return;
+  const type=prompt('Type: Paramecia / Zoan / Logia / Mythical Zoan','Paramecia')||'Paramecia';
+  const ability=(prompt('Describe the power')||'Unknown ability').trim();
+  const power=parseInt(prompt('Power rating 1–20','10'),10)||10;
+  upd(c.id,x=>{
+    x.fruits.unshift({id:Date.now()+'',name,type,quality:'Custom',ability,power:Math.min(20,Math.max(1,power)),awakened:false,at:new Date().toISOString()});
+    x.timeline.unshift({id:Date.now()+'t',text:`Custom fruit: ${name}`,type:'system',at:new Date().toISOString()});
+    return x;
+  });
+  toast('Custom fruit added');renderFr();
+}
+function awakenFruit(id){
+  const c=active();if(!c)return;
+  if(c.stats.rank<40){toast('Need Rank 40+ to awaken');return}
+  upd(c.id,x=>{
+    const f=x.fruits.find(y=>y.id===id);if(!f||f.awakened)return x;
+    f.awakened=true;
+    f.power=Math.min(25,(f.power||10)+5);
+    f.ability=(f.ability||'')+' [AWAKENED: power now affects the surrounding environment.]';
+    x.timeline.unshift({id:Date.now()+'',text:`${f.name} has AWAKENED!`,type:'system',at:new Date().toISOString()});
+    return x;
+  });
+  toast('Fruit awakened!');renderFr();
+}
+function renderFr(){
+  const c=active(),need=document.getElementById('fr-need'),box=document.getElementById('fr-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const list=document.getElementById('fr-list');
+  if(!c.fruits.length){list.innerHTML='<div class="empty" style="padding:18px"><h3>No fruits</h3><p>Roll or create one.</p></div>';return}
+  list.innerHTML=c.fruits.map(f=>{
+    const pw=f.power||0;
+    const bar=Math.min(100,pw*4);
+    return `<div class="card">
+    <h3>${esc(f.name)} ${f.awakened?'<span class="tag">AWAKENED</span>':''}</h3>
+    <div class="meta">${esc(f.type)} · <span class="tag">${esc(f.quality)}</span> · Power ${pw}</div>
+    <div class="srow" style="margin:6px 0 4px"><div class="sbar" style="flex:1"><div class="sfill" style="width:${bar}%"></div></div></div>
+    <p style="font-size:.8rem;color:var(--muted);margin-top:4px;line-height:1.45">${esc(f.ability)}</p>
+    ${!f.awakened&&c.stats.rank>=40?`<button class="btn btn-o btn-s" style="margin-top:6px" onclick="awakenFruit('${f.id}')">Awaken</button>`:''}
+  </div>`;}).join('');
+}
+
+function renderInv(){
+  const c=active(),need=document.getElementById('inv-need'),box=document.getElementById('inv-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const items=c.inventory||[];
+  document.getElementById('inv-list').innerHTML=items.length?items.map(i=>`<div class="card"><h3>${esc(i.name)}</h3><div class="meta">x${i.qty||1}</div></div>`).join(''):'<div class="empty" style="padding:18px"><h3>Empty</h3></div>';
+}
+
+function hakiFormLabel(stat, val){
+  if(stat==='obs'){
+    if(val>=80)return 'Future Sight';
+    if(val>=50)return 'Advanced';
+    if(val>=20)return 'Awakened';
+    return val>0?'Basic':'None';
+  }
+  if(stat==='arm'){
+    if(val>=75)return 'Internal Destruction';
+    if(val>=50)return 'Emission (Ryuo)';
+    if(val>=20)return 'Hardening';
+    return val>0?'Basic':'None';
+  }
+  if(stat==='con'){
+    if(val>=80)return 'Obs. Killing + Coating';
+    if(val>=60)return "Conqueror’s Coating";
+    if(val>=30)return 'Will Domination';
+    return val>0?'Dormant':'None';
+  }
+  return '';
+}
+function renderJo(){
+  const c=active(),need=document.getElementById('jo-need'),box=document.getElementById('jo-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  const s=c.stats;const label=s.rank>=80?'Emperor path':s.rank>=60?'Yonko level':s.rank>=40?'Warlord':s.rank>=20?'Supernova':s.rank>=5?'Rising':'Rookie';
+  document.getElementById('jr').textContent=s.rank+' — '+label;
+  document.getElementById('jrb').style.width=Math.min(100,s.rank)+'%';document.getElementById('jrv').textContent=s.rank;
+  document.getElementById('jbb').style.width=Math.min(100,s.bounty/5e8*100)+'%';document.getElementById('jbv').textContent=fmt(s.bounty);
+  let berriesEl=document.getElementById('jo-berries');
+  if(!berriesEl){
+    const jr=document.getElementById('jr');
+    if(jr){
+      const d=document.createElement('div');
+      d.style.cssText='font-size:.82rem;color:var(--muted);margin:6px 0 10px';
+      d.innerHTML='Berries (spendable): <strong id="jo-berries" style="color:var(--gold)">0</strong>';
+      jr.parentNode.insertBefore(d,jr.nextSibling);
+      berriesEl=document.getElementById('jo-berries');
+    }
+  }
+  if(berriesEl)berriesEl.textContent=fmt(c.berries??0);
+  document.getElementById('job').style.width=Math.min(100,s.obs)+'%';document.getElementById('jov').textContent=s.obs;
+  document.getElementById('jab').style.width=Math.min(100,s.arm)+'%';document.getElementById('jav').textContent=s.arm;
+  document.getElementById('jcb').style.width=Math.min(100,s.con)+'%';document.getElementById('jcv').textContent=s.con;
+  // Advanced forms display
+  let formsEl=document.getElementById('haki-forms');
+  if(!formsEl){
+    const panel=document.querySelector('#jo-box .panel');
+    if(panel){
+      formsEl=document.createElement('div');
+      formsEl.id='haki-forms';
+      formsEl.style.cssText='margin-top:12px;padding-top:10px;border-top:1px solid var(--border);font-size:.8rem;color:var(--muted);line-height:1.5';
+      panel.appendChild(formsEl);
+    }
+  }
+  if(formsEl){
+    formsEl.innerHTML=`<strong style="color:var(--gold)">Advanced Forms</strong><br>
+      Observation: <span style="color:var(--text)">${hakiFormLabel('obs',s.obs)}</span> (need 50 Adv / 80 Future Sight)<br>
+      Armament: <span style="color:var(--text)">${hakiFormLabel('arm',s.arm)}</span> (need 50 Ryuo / 75 Internal)<br>
+      Conqueror’s: <span style="color:var(--text)">${hakiFormLabel('con',s.con)}</span> (need 30 Domination / 60 Coating / 80 Killing)`;
+  }
+  document.getElementById('ship-name').textContent=c.ship?.name||'—';
+  document.getElementById('ship-dur').style.width=(c.ship?.durability||80)+'%';
+  document.getElementById('ship-dv').textContent=c.ship?.durability||80;
+}
+function train(stat){
+  const c=active();if(!c)return;
+  let unlockMsg='';
+  upd(c.id,x=>{
+    const before={obs:x.stats.obs,arm:x.stats.arm,con:x.stats.con};
+    if(stat==='rank'){x.stats.rank=Math.min(100,x.stats.rank+5);x.timeline.unshift({id:Date.now()+'',text:`Rank → ${x.stats.rank}`,type:'system',at:new Date().toISOString()})}
+    else if(stat==='bounty'){const a=Math.floor(5e5+Math.random()*4e6);x.stats.bounty+=a;x.berries=(x.berries||0)+Math.floor(a*0.3);x.timeline.unshift({id:Date.now()+'',text:`Bounty +฿${fmt(a)}`,type:'system',at:new Date().toISOString()})}
+    else if(stat==='obs'){
+      x.stats.obs=Math.min(100,x.stats.obs+8);
+      x.timeline.unshift({id:Date.now()+'',text:'Observation trained',type:'system',at:new Date().toISOString()});
+      if(before.obs<50 && x.stats.obs>=50)unlockMsg='Advanced Observation unlocked!';
+      if(before.obs<80 && x.stats.obs>=80)unlockMsg='Future Sight unlocked!';
+    }
+    else if(stat==='arm'){
+      x.stats.arm=Math.min(100,x.stats.arm+8);
+      x.timeline.unshift({id:Date.now()+'',text:'Armament trained',type:'system',at:new Date().toISOString()});
+      if(before.arm<50 && x.stats.arm>=50)unlockMsg='Emission (Ryuo) unlocked!';
+      if(before.arm<75 && x.stats.arm>=75)unlockMsg='Internal Destruction unlocked!';
+    }
+    else if(stat==='con'){
+      if(!x.stats.con){x.stats.con=12;x.timeline.unshift({id:Date.now()+'',text:"Conqueror’s awakened!",type:'system',at:new Date().toISOString()});unlockMsg="Conqueror’s Haki awakened!"}
+      else{
+        x.stats.con=Math.min(100,x.stats.con+6);
+        x.timeline.unshift({id:Date.now()+'',text:"Conqueror’s strengthened",type:'system',at:new Date().toISOString()});
+        if(before.con<30 && x.stats.con>=30)unlockMsg='Will Domination unlocked!';
+        if(before.con<60 && x.stats.con>=60)unlockMsg="Conqueror’s Coating unlocked!";
+        if(before.con<80 && x.stats.con>=80)unlockMsg='Observation Killing unlocked!';
+      }
+    }
+    return x;
+  });
+  toast(unlockMsg||'Updated', unlockMsg?3800:2200);renderJo();
+}
+function upgradeShip(){
+  const c=active();if(!c)return;
+  if((c.berries??c.stats.bounty)<500000){toast('Need ฿500k berries');return}
+  upd(c.id,x=>{x.berries=(x.berries??x.stats.bounty)-500000;x.ship.durability=Math.min(100,x.ship.durability+25);x.timeline.unshift({id:Date.now()+'',text:'Ship upgraded',type:'system',at:new Date().toISOString()});return x});
+  toast('Ship improved!');renderJo();
+}
+
+function filterTi(type){tiFilter=type;renderTi()}
+function renderTi(){
+  const c=active(),need=document.getElementById('ti-need'),box=document.getElementById('ti-box');
+  if(!c){need.style.display='block';box.style.display='none';return}
+  need.style.display='none';box.style.display='block';
+  let ev=c.timeline||[];
+  if(tiFilter!=='all')ev=ev.filter(e=>(e.type||'system')===tiFilter);
+  document.getElementById('ti-list').innerHTML=ev.length?ev.map(e=>`<div class="tl"><div class="tld"></div><div><div class="tlt">${new Date(e.at).toLocaleString()} · ${e.type||'system'}</div><div class="tlx">${esc(e.text)}</div></div></div>`).join(''):'<p style="color:var(--muted)">No entries.</p>';
+}
+
+function dice(s){const r=1+Math.floor(Math.random()*s);document.getElementById('dice-out').textContent=r;toast('Rolled '+r)}
+function showPoster(){
+  const c=active();if(!c){toast('Need active');return}
+  const crimes=(c.timeline||[])
+    .filter(e=>e.type==='duel'||e.type==='quest'||(e.text||'').match(/Marine|bounty|duel|Quest/i))
+    .slice(0,4)
+    .map(e=>e.text.replace(/^Won duel vs /,'Defeated ').replace(/^Quest done: /,'Crime: '))
+    .join('<br>')||'Piracy on the high seas';
+  document.getElementById('poster-box').innerHTML=`<div class="poster"><div class="w">WANTED</div><div class="nm">${c.avatar||''} ${esc(c.name)}</div><div style="color:#c4a882;font-size:.78rem">${esc(c.nick||'Pirate')}</div><div class="b">฿ ${fmt(c.stats.bounty)}</div><div style="margin-top:8px;font-size:.68rem;color:#c4a882;line-height:1.35;text-align:left">${crimes}</div><div style="margin-top:8px;font-size:.7rem;color:#a89070">DEAD OR ALIVE</div></div>`;
+}
+function genEpithet(){
+  const c=active();
+  const epi=EPITHETS[Math.floor(Math.random()*EPITHETS.length)];
+  document.getElementById('epi-out').textContent=epi;
+  if(c&&confirm('Set nickname to “'+epi+'”?')){upd(c.id,x=>{x.nick=epi;return x});toast('Nickname set');upBox()}
+}
+function newsCoo(){
+  const c=active();if(!c){toast('Need active');return}
+  const recent=(c.timeline||[]).slice(0,4).map(e=>e.text).join(' · ')||'Quiet seas.';
+  const ach=(c.achievements||[]).length;
+  document.getElementById('news-box').innerHTML=`<strong style="color:var(--gold)">World Economic Journal</strong><br>${c.avatar||''} <strong>${esc(c.name)}</strong>${c.nick?' “'+esc(c.nick)+'”':''}<br>Rank ${c.stats.rank} · Bounty ฿${fmt(c.stats.bounty)} · Berries ฿${fmt(c.berries||0)} · ${ach} achievements<br><br><span style="color:var(--muted)">${esc(recent)}</span>`;
+}
+function dailySail(){
+  const c=active();if(!c){toast('Set an active chronicle first');return}
+  const key='daily_'+c.id+'_'+new Date().toDateString();
+  if(localStorage.getItem(key)){toast('Already claimed today');return}
+  localStorage.setItem(key,'1');
+  upd(c.id,x=>{
+    const b=300000+Math.floor(Math.random()*700000);
+    x.stats.bounty+=b;
+    x.berries=(x.berries||0)+Math.floor(b*0.5)+200000;
+    x.stats.rank=Math.min(100,x.stats.rank+1);
+    x.timeline.unshift({id:Date.now()+'',text:'Daily Sail reward claimed',type:'system',at:new Date().toISOString()});
+    return x;
+  });
+  toast('Daily Sail reward!');
+}
+
+function undoLast(){
+  const c=active();if(!c||!c.undo){toast('Nothing to undo');return}
+  if(!confirm('Undo the last change to this chronicle?'))return;
+  const id=c.id;
+  const l=getC();const i=l.findIndex(x=>x.id===id);if(i<0)return;
+  const restored=JSON.parse(JSON.stringify(c.undo));
+  restored.undo=null;restored.id=id;
+  l[i]=restored;saveC(l);upBox();toast('Undone');
+  const v=document.querySelector('.nav.on')?.getAttribute('data-v')||'home';
+  go(v);
+}
+function showAchievements(){
+  const c=active();const box=document.getElementById('ach-box');if(!box)return;
+  if(!c){box.textContent='No active chronicle';return}
+  checkAchievements(c);
+  const list=c.achievements||[];
+  const labels={supernova:'Supernova',warlord:'Warlord-level threat',emperor:'Emperor path',fruit:'First Devil Fruit',awaken:'Fruit Awakened',crew3:'Crew of 3+',crew7:'Full nakama',ch5:'Five Chapters',ch15:'Seasoned storyteller',islands10:'Ten Islands',laugh:'Laugh Tale',coating:"Conqueror's Coating",obskill:'Observation Killing',futuresight:'Future Sight',internal:'Internal Destruction',rich:'Five Million Berries'};
+  box.innerHTML=list.length?list.map(a=>`🏅 ${esc(labels[a]||a)}`).join('<br>'):'No achievements yet — sail more!';
+}
+function showCover(){
+  const c=active();if(!c){toast('Need active');return}
+  const fruit=(c.fruits&&c.fruits[0])?c.fruits[0].name:'No Devil Fruit';
+  const ach=(c.achievements||[]).length;
+  document.getElementById('cover-box').innerHTML=`<div class="panel" style="border-color:var(--gold);text-align:center">
+    <div style="font-size:2rem">${c.avatar||'🧑'}</div>
+    <div style="font-family:Cinzel,serif;color:var(--gold);font-size:1.15rem;margin:6px 0">${esc(c.name)}</div>
+    <div style="color:var(--muted);font-size:.82rem">${esc(c.nick||'Pirate')} · ${esc(c.title)}</div>
+    <div style="margin-top:8px;color:var(--gold)">฿ ${fmt(c.stats.bounty)} · Rank ${c.stats.rank}</div>
+    <div style="font-size:.78rem;color:var(--muted);margin-top:6px">${esc(fruit)} · ${ach} achievements</div>
+    <div style="font-size:.72rem;color:var(--muted);margin-top:4px">${esc(c.dream||'')}</div>
+  </div>`;
+}
+
+function exportData(){const d={chronicles:getC(),activeId:getA(),at:new Date().toISOString()};const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.download=`glc-all-${Date.now()}.json`;a.click();toast('Exported all')}
+function exportActive(){const c=active();if(!c){toast('No active');return}const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(c,null,2)],{type:'application/json'}));a.download=`glc-${c.name}-${Date.now()}.json`;a.click();toast('Exported active')}
+function importData(ev){const f=ev.target.files[0];if(!f)return;const r=new FileReader();r.onload=e=>{try{const d=JSON.parse(e.target.result);if(d.chronicles){saveC(d.chronicles);if(d.activeId)setA(d.activeId);toast('Imported');renderC();upBox()}else if(d.id&&d.name){const l=getC();l.unshift(d);saveC(l);toast('Imported single chronicle');renderC()}}catch{toast('Invalid')}};r.readAsText(f);ev.target.value=''}
+upBox();
+</script>
+</body>
+</html>
